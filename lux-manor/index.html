@@ -14,7 +14,8 @@ body{margin:0;background:#1d2a23}
 a{color:#f2c14e}a:hover{color:#f7d683}
 h1,h2{text-wrap:balance}p{text-wrap:pretty}
 .lm-sans{font-family:Jost,'Helvetica Neue',Arial,sans-serif}
-.lm-label{font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#f2c14e}
+.lm-label{display:flex;align-items:center;gap:16px;font-family:Literata,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(21px,1.8vw,26px);line-height:1.3;letter-spacing:.005em;color:#f2c14e}
+.lm-label::before{content:"";flex:none;width:clamp(28px,3vw,44px);height:1px;background:linear-gradient(90deg,rgba(242,193,78,0),rgba(242,193,78,.85))}
 .lm-veil{position:fixed;inset:0;z-index:60;background:#0b100d;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:lmVeil 2.6s ease forwards}
 .lm-veil>div{width:12px;height:12px;border-radius:50%;background:#f2c14e;animation:lmLamp 2.4s ease forwards}
 .lm-head{transition:background-color .6s ease,backdrop-filter .6s ease}
@@ -30,47 +31,69 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 .lm-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1px;transition:background-size .8s ease}
 .lm-line:hover{background-size:100% 1px}
 .lm-dot{width:10px;height:10px;border-radius:50%;background:#f2c14e;box-shadow:0 0 18px 4px rgba(242,193,78,.35)}
-/* paintings */
-.lm-hang{position:relative;isolation:isolate;margin:0;display:flex;flex-direction:column;align-items:center}
-.lm-hang::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:-10%;bottom:-14%;background:radial-gradient(closest-side at 50% 40%,rgba(242,193,78,.12),rgba(242,193,78,.04) 50%,transparent 100%);opacity:0;transition:opacity 2.4s ease}
-.lm-on::before{opacity:1}
-.lm-lamp{position:relative;z-index:3;width:min(34%,220px);height:9px;margin-bottom:-3px;border-radius:5px 5px 9px 9px;background:linear-gradient(#ead08f,#9a7638 60%,#5c4526);box-shadow:0 4px 10px rgba(0,0,0,.5)}
-.lm-lamp::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:16px;background:#7a5c2e;transform:translateX(-50%)}
-.lm-lamp::after{content:"";position:absolute;left:-60%;right:-60%;top:6px;height:min(340px,60vw);background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(255,214,120,.26),rgba(255,214,120,.07) 45%,transparent 75%);opacity:0;transition:opacity 2s ease .3s;pointer-events:none;mix-blend-mode:screen}
-.lm-on .lm-lamp::after{opacity:1}
-.lm-gilt{position:relative;width:100%;box-sizing:border-box;padding:clamp(9px,1.3vw,16px);background:linear-gradient(140deg,#5c4526 0%,#b08a4a 16%,#d9bd7a 30%,#9a7638 46%,#6b5129 60%,#b18e4c 78%,#5c4526 100%);box-shadow:0 0 0 1px #241a0e,inset 0 0 0 1px rgba(255,236,180,.45),inset 0 0 0 3px rgba(60,42,18,.55),0 40px 80px -20px rgba(0,0,0,.7),0 18px 30px rgba(0,0,0,.35)}
-.lm-liner{padding:clamp(4px,.5vw,7px);background:#16110a;box-shadow:inset 0 0 0 1px #4a3820,inset 0 3px 8px rgba(0,0,0,.7)}
-.lm-pic{position:relative;overflow:hidden;background:#0b100d;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
-.lm-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.8);transform:scale(1.06);transition:filter 2.4s ease,transform 3.2s ease}
-.lm-on .lm-pic img{filter:brightness(1) saturate(1);transform:scale(1)}
-.lm-pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(5,8,6,.55)}
-.lm-arch,.lm-arch>.lm-liner,.lm-arch .lm-pic{border-radius:50% 50% 4px 4px/34% 34% 4px 4px}
-.lm-oval,.lm-oval>.lm-liner,.lm-oval .lm-pic{border-radius:50%}
-.lm-plaque{padding:7px 18px;border-radius:2px;background:linear-gradient(140deg,#8a6a35,#d9bd7a 40%,#a88452 70%,#6e5228);color:#1b150c;font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.28em;box-shadow:inset 0 0 0 1px rgba(255,240,200,.4),0 6px 14px rgba(0,0,0,.4)}
-.lm-ancestor .lm-pic img{filter:brightness(.6) saturate(.8)}
-.lm-ancestor.lm-on .lm-pic img{filter:brightness(.82)}
+/* paintings: dark mat, thin brass moulding, one style everywhere */
+.lm-hang{position:relative;margin:0;display:flex;flex-direction:column;align-items:center}
+.lm-gilt{position:relative;width:100%;box-sizing:border-box;padding:clamp(10px,1.4vw,18px);background:#111915;border:2px solid #a88452;box-shadow:inset 0 0 0 1px #3d3020,0 0 0 1px #2b2114,0 36px 70px -24px rgba(0,0,0,.75)}
+.lm-liner{padding:0;background:transparent;box-shadow:none}
+.lm-pic{position:relative;overflow:hidden;background:#0b100d;box-shadow:0 0 0 1px rgba(168,132,82,.55)}
+.lm-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.9)}
+.lm-pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px rgba(5,8,6,.45)}
+.lm-arch,.lm-arch .lm-pic{border-radius:50% 50% 2px 2px/30% 30% 2px 2px}
+.lm-oval,.lm-oval .lm-pic{border-radius:50%}
+.lm-plaque{padding:6px 16px;background:#a88452;color:#1b150c;font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.28em;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.lm-ancestor .lm-pic img{filter:brightness(.72);transition:filter 1.2s ease}
 .lm-ancestor:hover .lm-pic img{filter:brightness(1)}
+/* rooms: deeper green surfaces that anchor free text */
+.lm-room{position:relative;border-radius:clamp(20px,2.6vw,36px);background:radial-gradient(ellipse 55% 90% at 12% 0%,rgba(242,193,78,.045),rgba(242,193,78,0) 70%),#141d18;box-shadow:inset 0 1px 0 rgba(235,232,220,.035)}
+#kontakt .lm-room{background:radial-gradient(ellipse 50% 70% at 25% 70%,rgba(242,193,78,.09),rgba(242,193,78,0) 70%),#141d18}
+.lm-room-l{border-radius:0 clamp(20px,2.6vw,36px) clamp(20px,2.6vw,36px) 0}
+.lm-room-r{border-radius:clamp(20px,2.6vw,36px) 0 0 clamp(20px,2.6vw,36px);background:radial-gradient(ellipse 55% 90% at 88% 0%,rgba(242,193,78,.045),rgba(242,193,78,0) 70%),#141d18}
+.lm-mark{flex:none;display:flex;flex-direction:column;align-items:center;padding-top:.75em}
+.lm-mark::after{content:"";flex:1;width:1px;min-height:56px;margin-top:14px;background:linear-gradient(rgba(242,193,78,.6),rgba(242,193,78,0))}
+/* wallpaper */
+.lm-root{position:relative;isolation:isolate}
+.lm-wall{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url(img/damask.svg);background-size:200px 300px;background-position:center top;opacity:.09;-webkit-mask-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45));mask-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45))}
+.lm-seal{flex:none;width:clamp(80px,8vw,112px);height:auto;transform:rotate(-11deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+/* trail: a hand-drawn path through the house */
+.lm-trail{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.lm-trail-path{opacity:.42}
+.lm-trail circle{opacity:0;transition:opacity 1.2s ease}
+.lm-trail.lm-ready .lm-trail-start{opacity:.8}
+.lm-trail.lm-ready .lm-trail-end{opacity:1;filter:drop-shadow(0 0 6px rgba(242,193,78,.7))}
+@media (max-width:899px){.lm-trail{display:none}}
+/* vitruvian drawing at the end of the trail */
+.lm-vitruv{width:100%;max-width:440px;height:auto;overflow:visible}
+.lm-v{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s ease}
+.lm-vitruv.lm-drawn .lm-v{stroke-dashoffset:0}
+.lm-vitruv.lm-drawn .lm-v2{transition-delay:.9s}
+.lm-vitruv.lm-drawn .lm-v3{transition-delay:1.7s}
+.lm-vitruv.lm-drawn .lm-v4{transition-delay:2.4s}
+.lm-vitruv.lm-drawn .lm-v5{transition-delay:2.8s}
+.lm-vitruv.lm-drawn .lm-v6{transition-delay:3.4s}
+.lm-vitruv.lm-drawn .lm-v7{transition-delay:3.8s}
+.lm-vitruv.lm-drawn .lm-v8{transition-delay:4.4s}
+@media (max-width:899px){.lm-vitruv-wrap{display:none!important}}
 /* path of light */
 .lm-path{position:relative}
 .lm-path::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:linear-gradient(to bottom,rgba(242,193,78,.6),rgba(242,193,78,.15) 70%,rgba(242,193,78,0))}
-.lm-step .lm-dot{transform:scale(.4);opacity:.3;transition:transform 1.4s ease,opacity 1.4s ease}
-.lm-step.lm-show .lm-dot{transform:none;opacity:1}
 .lm-glow{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.12),rgba(242,193,78,.035) 50%,transparent 100%)}
-.lm-js .lm-in{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity 1.6s ease,transform 1.6s ease,filter 1.6s ease}
-.lm-js .lm-in.lm-show{opacity:1;transform:none;filter:none}
+@supports (animation-timeline: view()){.lm-in{animation:lmReveal linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
 .lm-drift{will-change:transform}
 @keyframes lmVeil{0%,50%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes lmLamp{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1);box-shadow:0 0 90px 36px rgba(242,193,78,.38)}100%{opacity:0;box-shadow:0 0 180px 80px rgba(242,193,78,0)}}
 @keyframes lmBreathe{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes lmReveal{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 @keyframes lmIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @media (max-width:700px){.lm-path::before{left:4px}.lm-wide{aspect-ratio:3/2!important}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lm-js .lm-in{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .lm-hero{min-height:max(640px,100svh)}
 </style>
 </head>
 <body>
 <div class="lm-root" style="background: #1d2a23; color: #ebe8dc; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7; overflow-x: clip">
 <div class="lm-veil" aria-hidden="true"><div></div></div>
+<div class="lm-wall" aria-hidden="true"></div>
+<svg class="lm-trail" aria-hidden="true"><path class="lm-trail-path" fill="none" stroke="#f2c14e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><circle class="lm-trail-start" r="3" fill="#f2c14e"></circle><circle class="lm-trail-end" r="4.5" fill="#f2c14e"></circle></svg>
 <svg aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.08; mix-blend-mode: overlay"><filter id="lmGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#lmGrain)"></rect></svg>
 
 <header class="lm-head" style="position: sticky; top: 0; z-index: 10; padding: 18px clamp(20px, 5vw, 80px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
@@ -87,15 +110,16 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <div class="lm-vig"></div>
 <div class="lm-fade"></div>
 <div style="position: relative; width: 100%; box-sizing: border-box; padding: 0 clamp(20px, 5vw, 80px) clamp(72px, 9vw, 140px)">
-<h1 class="lm-h1" style="margin: 0; font-weight: 300; font-size: clamp(46px, 8vw, 124px); line-height: 1; letter-spacing: -0.02em; max-width: 1100px">Odpověď je <em style="font-style: italic; font-weight: 400">ve vás.</em></h1>
+<h1 class="lm-h1" style="margin: 0; font-weight: 300; font-size: clamp(46px, 8vw, 124px); line-height: 1; letter-spacing: -0.02em; max-width: 1100px">Odpověď najdete <em style="color: #f2c14e; font-style: italic; font-weight: 400">uvnitř</em>.</h1>
 </div>
 </section>
 
-<section style="padding: clamp(56px, 8vw, 120px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; justify-content: flex-end">
-<div style="max-width: 720px; display: flex; flex-direction: column; gap: 28px">
-<p class="lm-in" style="margin: 0; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.45; font-weight: 300">Na to, co <em>doopravdy</em> chcete, i na to, co je pro vás v životě opravdu důležité. Někdy ji přehluší úspěch, jindy chaos.</p>
-<p class="lm-in" style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); font-style: italic; color: #a9b4a8">Najít ji vyžaduje čas, ticho a světlo na správném místě.</p>
+<section style="padding: clamp(24px, 4vw, 56px) 0 clamp(100px, 12vw, 170px)">
+<div class="lm-room lm-room-l" style="width: min(calc(100% - 12px), 1060px); margin-right: auto; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(28px, 4vw, 64px) clamp(48px, 7vw, 104px) clamp(20px, 5vw, 80px); display: flex; gap: clamp(20px, 3vw, 40px)">
+<div class="lm-mark" aria-hidden="true"><div class="lm-dot"></div></div>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 28px">
+<p class="lm-in" style="margin: 0; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.45; font-weight: 300">Na otázku, co <em style="color: #f2c14e; font-style: italic">doopravdy</em> chcete. I na to, co je pro vás v životě opravdu důležité.</p>
+<p class="lm-in" style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); font-style: italic; color: #a9b4a8">Najít tuto odpověď si vyžaduje čas, ticho a světlo na správném místě.</p>
 </div>
 </div>
 </section>
@@ -103,20 +127,20 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <section style="padding: 0 clamp(20px, 5vw, 80px) clamp(80px, 9vw, 140px)">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 72px clamp(48px, 7vw, 112px)">
 <figure class="lm-hang lm-drift" data-depth="0.6" style="flex: 6 1 440px; min-width: 0">
-<div class="lm-lamp" aria-hidden="true"></div>
 <div class="lm-gilt"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 16 / 10"><img src="img/postel.jpg" alt="Rozestlaná postel s bílým povlečením v ranním světle u zelené stěny" style="object-position: 62% center"></div></div></div>
 </figure>
 <div style="flex: 5 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <div class="lm-label">Představte si</div>
-<p class="lm-in" style="margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.22; font-weight: 300">Tři dny na místě, které vzniklo <em style="font-weight: 400">jen pro vás.</em></p>
+<p class="lm-in" style="margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.22; font-weight: 300">Tři dny ve světě, který vznikl <em style="font-weight: 400">jen pro vás.</em></p>
 <p class="lm-in" style="margin: 0; color: #cfd4c8">Probudíte se a celý den patří jen vám. Lidé kolem vás jsou tam kvůli vám. Budete mít čas i společnost na otázky, které jinak odkládáte. Každá místnost, každý rozhovor i každá maličkost jsou připravené s jediným záměrem: abyste se na svůj život podívali z úplně nového místa. Vy v tom všem můžete prostě být.</p>
 </div>
 </div>
 </section>
 
-<section style="padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
-<div style="max-width: 1320px; margin: 0 auto">
-<p class="lm-in" style="margin: 0 0 0 clamp(0px, 20vw - 80px, 260px); max-width: 680px; font-size: clamp(21px, 2vw, 26px); line-height: 1.6; font-weight: 300; color: #ebe8dc">Koučink vás vede k cíli, terapie k porozumění tomu, co se stalo. Jen Lux Manor vás dokáže na tři dny přenést jinam. Domů si pak odvezete nový pohled na vlastní život.</p>
+<section style="padding: clamp(20px, 4vw, 48px) 0 clamp(100px, 12vw, 170px)">
+<div class="lm-room lm-room-r" style="width: min(calc(100% - 12px), 980px); margin-left: auto; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(20px, 5vw, 80px) clamp(48px, 7vw, 104px) clamp(28px, 4vw, 64px); display: flex; gap: clamp(20px, 3vw, 40px)">
+<div class="lm-mark" aria-hidden="true"><div class="lm-dot"></div></div>
+<p class="lm-in" style="margin: 0; max-width: 680px; font-size: clamp(21px, 2vw, 26px); line-height: 1.6; font-weight: 300; color: #ebe8dc">Koučink vás vede k cíli, terapie k porozumění tomu, co se stalo. Jen Lux Manor vás dokáže na tři dny přenést <em style="color: #f2c14e; font-style: italic">jinam</em>. Domů si pak odvezete nový pohled na vlastní život.</p>
 </div>
 </section>
 
@@ -125,10 +149,9 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <div style="flex: 6 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
 <div class="lm-dot"></div>
 <p class="lm-in" style="margin: 0; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.12; font-weight: 300; letter-spacing: -0.01em">Odjedete s odpovědí na to, co <em style="font-weight: 400">doopravdy</em> chcete.</p>
-<p class="lm-in" style="margin: 0; font-size: clamp(21px, 2vw, 26px); font-style: italic; color: #a9b4a8">Nebo s otázkou, která vás k ní dovede.</p>
+<p class="lm-in" style="margin: 0; font-size: clamp(21px, 2vw, 26px); font-style: italic; color: #a9b4a8">Nebo s otázkou, která vás k odpovědi dovede.</p>
 </div>
 <figure class="lm-hang lm-drift" data-depth="0.9" style="flex: 4 1 320px; min-width: 0; max-width: 520px">
-<div class="lm-lamp" aria-hidden="true"></div>
 <div class="lm-gilt lm-arch"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/rukopis.jpg" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="object-position: 42% center"></div></div></div>
 </figure>
 </div>
@@ -136,14 +159,13 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
 <section style="padding: 0 clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
 <figure class="lm-hang lm-drift" data-depth="0.4" style="max-width: 1180px; margin: 0 auto">
-<div class="lm-lamp" aria-hidden="true" style="width: min(24%, 260px)"></div>
 <div class="lm-gilt"><div class="lm-liner"><div class="lm-pic lm-wide" style="aspect-ratio: 21 / 10"><img src="img/kreslo.jpg" alt="Kožené křeslo a rozsvícená lampa u okna za soumraku" style="object-position: center 62%"></div></div></div>
 </figure>
 </section>
 
-<section style="padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
-<div class="lm-label" style="flex: 1 1 240px; padding-top: 14px">Jak to probíhá</div>
+<section style="padding: 0 0 clamp(100px, 12vw, 170px)">
+<div class="lm-room lm-room-l" style="width: min(calc(100% - 12px), 1240px); margin-right: auto; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(28px, 4vw, 64px) clamp(48px, 7vw, 104px) clamp(20px, 5vw, 80px); display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div class="lm-label" style="flex: 1 1 240px; padding-top: 6px">Jak to probíhá</div>
 <ol class="lm-path" style="margin: 0; padding: 0; list-style: none; flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
 <li class="lm-in lm-step" style="display: flex; gap: 32px; align-items: flex-start">
 <div class="lm-dot" style="flex: none; margin-top: 18px"></div>
@@ -155,7 +177,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <li class="lm-in lm-step" style="display: flex; gap: 32px; align-items: flex-start">
 <div class="lm-dot" style="flex: none; margin-top: 18px"></div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: clamp(28px, 2.6vw, 36px); font-weight: 300; line-height: 1.2"><em style="font-weight: 400">Tři dny</em></div>
+<div style="font-size: clamp(28px, 2.6vw, 36px); font-weight: 300; line-height: 1.2"><em style="color: #f2c14e; font-weight: 400">Tři dny</em></div>
 <p style="margin: 0; color: #cfd4c8; max-width: 620px">Ve světě, který jsme postavili kolem vás.</p>
 </div>
 </li>
@@ -197,17 +219,51 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 </div>
 </section>
 
-<section id="kontakt" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 45% 55% at 22% 62%, rgba(242,193,78,0.10), rgba(242,193,78,0.03) 50%, rgba(242,193,78,0) 100%); padding: clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px) clamp(100px, 12vw, 180px)">
-<div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
-<div style="flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<p class="lm-sans" style="margin: 0; font-size: 15px; letter-spacing: 0.04em; color: #a9b4a8">Začíná to rozhovorem. Cena na vyžádání.</p>
-<h2 class="lm-in" style="margin: 0; font-weight: 300; font-size: clamp(54px, 7vw, 108px); line-height: 1; letter-spacing: -0.02em">Napište <em style="font-weight: 400">mi.</em></h2>
+<section id="kontakt" style="padding: 0 0 clamp(12px, 2vw, 32px); display: flex; align-items: center">
+<div class="lm-vitruv-wrap" aria-hidden="true" style="flex: 1 1 0; min-width: 0; display: flex; justify-content: center; padding: 0 clamp(24px, 3vw, 56px)">
+<svg class="lm-vitruv" viewBox="0 0 400 400" opacity="0.85" fill="none" stroke="#f2c14e" stroke-linecap="round" stroke-linejoin="round">
+<path class="lm-v lm-v1" pathLength="1" stroke-width="1.1" d="M200 78 A152 152 0 1 1 199.9 78"></path>
+<path class="lm-v lm-v2" pathLength="1" stroke-width="1.1" d="M60 100 L340 100 L340 380 L60 380 Z"></path>
+<path class="lm-v lm-v3" pathLength="1" stroke-width="1.5" d="M200 108 C211 108 220 117 220 128 C220 139 211 148 200 148 C189 148 180 139 180 128 C180 117 189 108 200 108 Z M200 148 L200 160"></path>
+<path class="lm-v lm-v3" pathLength="1" stroke-width="1.5" d="M180 164 C182 190 190 205 190 222 C190 236 188 244 188 250 L212 250 C212 244 210 236 210 222 C210 205 218 190 220 164 Z"></path>
+<path class="lm-v lm-v4" pathLength="1" stroke-width="1.5" d="M180 165 L62 166 M220 165 L338 166"></path>
+<path class="lm-v lm-v5" pathLength="1" stroke-width="1.5" d="M194 250 L188 378 M206 250 L212 378"></path>
+<path class="lm-v lm-v6" pathLength="1" stroke-width="1.2" opacity="0.7" d="M181 166 L114 108 M219 166 L286 108"></path>
+<path class="lm-v lm-v7" pathLength="1" stroke-width="1.2" opacity="0.7" d="M192 250 L126 361 M208 250 L274 361"></path>
+<path class="lm-v lm-v8" pathLength="1" stroke-width="0.8" opacity="0.5" d="M195 230 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0"></path>
+</svg>
 </div>
-<div class="lm-sans" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: Literata, Georgia, serif; font-size: 24px">Pepso Horváth</div>
+<div class="lm-room lm-room-r" style="flex: none; width: min(calc(100% - 12px), 820px); margin-left: auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 5vw, 80px) clamp(56px, 7vw, 104px) clamp(28px, 4vw, 64px); display: flex; gap: clamp(20px, 3vw, 40px)">
+<div class="lm-mark" aria-hidden="true"><div class="lm-dot"></div></div>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 52px)">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); font-style: italic; color: #cfd4c8">Pojďte objevit, co je uvnitř.</p>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: clamp(16px, 2.5vw, 36px)">
+<h2 class="lm-in" style="margin: 0; font-weight: 300; font-size: clamp(54px, 7vw, 108px); line-height: 1; letter-spacing: -0.02em">Napište <em style="color: #f2c14e; font-weight: 400">mi</em>.</h2>
+<svg class="lm-seal" viewBox="0 0 120 120" aria-hidden="true">
+<defs>
+<filter id="lmWax" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="10"></feDisplacementMap></filter>
+<radialGradient id="lmWaxOuter" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#dcc27f"></stop><stop offset="0.45" stop-color="#a88452"></stop><stop offset="1" stop-color="#5c4526"></stop></radialGradient>
+<radialGradient id="lmWaxInner" cx="50%" cy="50%" r="50%"><stop offset="0.6" stop-color="#8a6a35"></stop><stop offset="1" stop-color="#b8955a"></stop></radialGradient>
+</defs>
+<circle cx="60" cy="60" r="50" fill="url(#lmWaxOuter)" filter="url(#lmWax)"></circle>
+<circle cx="60" cy="60" r="33" fill="url(#lmWaxInner)"></circle>
+<circle cx="60" cy="60" r="33" fill="none" stroke="#4a3820" stroke-width="1.2" opacity="0.7"></circle>
+<circle cx="60" cy="60" r="29" fill="none" stroke="#e8d29a" stroke-width="0.6" opacity="0.5"></circle>
+<text x="61" y="71" text-anchor="middle" font-family="Literata, Georgia, serif" font-style="italic" font-size="29" fill="#ecd89e" opacity="0.5">LM</text>
+<text x="60" y="70" text-anchor="middle" font-family="Literata, Georgia, serif" font-style="italic" font-size="29" fill="#3d2e18">LM</text>
+</svg>
+</div>
+</div>
+<div style="height: 1px; background: linear-gradient(90deg, rgba(168,132,82,0.6), rgba(168,132,82,0))"></div>
+<div class="lm-sans" style="display: flex; flex-wrap: wrap; gap: 16px 56px; align-items: baseline">
+<div style="font-family: Literata, Georgia, serif; font-size: 26px">Pepso Horváth</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
 <a href="mailto:pepso@courtofmoravia.com" class="lm-line" style="font-size: 17px; letter-spacing: 0.02em; align-self: flex-start">pepso@courtofmoravia.com</a>
 <a href="tel:+420603101645" class="lm-line" style="font-size: 17px; letter-spacing: 0.04em; color: #cfd4c8; align-self: flex-start">+420 603 101 645</a>
 <a href="tel:+421903976305" class="lm-line" style="font-size: 17px; letter-spacing: 0.04em; color: #cfd4c8; align-self: flex-start">+421 903 976 305</a>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -233,24 +289,13 @@ const doc = document;
 const root = doc.querySelector('.lm-root');
 if (!root) return;
 root.classList.add('lm-js');
-const items = Array.from(root.querySelectorAll('.lm-in'));
-const hangs = Array.from(root.querySelectorAll('.lm-hang'));
 const drifts = Array.from(root.querySelectorAll('.lm-drift'));
 const head = root.querySelector('.lm-head');
 const hero = root.querySelector('.lm-hero');
-let io = null;
-if ('IntersectionObserver' in window) {
-io = new IntersectionObserver((entries) => {
-entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('lm-show'); io.unobserve(en.target); } });
-}, { threshold: 0.15 });
-items.forEach((el) => io.observe(el));
-} else { items.forEach((el) => el.classList.add('lm-show')); }
 let ticking = false;
 const update = () => {
 ticking = false;
 const vh = window.innerHeight || 900;
-items.forEach((el) => { if (!el.classList.contains('lm-show') && el.getBoundingClientRect().top < vh * 0.9) el.classList.add('lm-show'); });
-hangs.forEach((el) => { if (!el.classList.contains('lm-on')) { const r = el.getBoundingClientRect(); if (r.top < vh * 0.78 && r.bottom > 0) el.classList.add('lm-on'); } });
 drifts.forEach((el) => {
 const r = el.getBoundingClientRect();
 if (r.bottom < -300 || r.top > vh + 300) return;
@@ -265,11 +310,102 @@ const b = t > 0.05 ? 'blur(14px)' : 'none';
 head.style.backdropFilter = b; head.style.webkitBackdropFilter = b;
 }
 };
-const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+const trail = root.querySelector('.lm-trail');
+const tPath = root.querySelector('.lm-trail-path');
+let tLen = 0, tSamples = [];
+const buildTrail = () => {
+if (!trail || !tPath) return;
+if ((window.innerWidth || 1200) < 900) { tSamples = []; return; }
+const rr = root.getBoundingClientRect();
+const W = rr.width;
+const rel = (el) => { const r = el.getBoundingClientRect(); return { l: r.left - rr.left, t: r.top - rr.top, r: r.right - rr.left, b: r.bottom - rr.top, h: r.height }; };
+const rooms = Array.from(root.querySelectorAll('.lm-room')).map(rel);
+const hangEls = Array.from(root.querySelectorAll('.lm-hang:not(.lm-ancestor)'));
+const anc = root.querySelector('.lm-ancestor');
+if (rooms.length < 4 || hangEls.length < 3 || !anc) return;
+const [intro, kouc, jak, kon] = rooms;
+const bedFig = rel(hangEls[0]), bedRow = rel(hangEls[0].parentElement), bedText = rel(hangEls[0].nextElementSibling);
+const rukFig = rel(hangEls[1]), row2 = rel(hangEls[1].parentElement), row2Text = rel(hangEls[1].previousElementSibling);
+const kres = rel(hangEls[2]);
+const grid = anc.parentElement, gal = rel(grid), label = rel(grid.previousElementSibling);
+const vitEl = root.querySelector('.lm-vitruv');
+const vr = vitEl ? rel(vitEl) : null;
+const vitEnd = vr && vr.r - vr.l > 20 ? [(vr.l + vr.r) / 2, vr.t + vr.h * 78 / 400] : [kon.l / 2, kon.t + kon.h * 0.46];
+const gut1 = (bedFig.r + bedText.l) / 2, gut2 = (row2Text.r + rukFig.l) / 2;
+const pts = [
+[intro.r + 56, intro.t + intro.h * 0.42],
+[(intro.r + W) / 2 + 20, intro.b + 10],
+[gut1, bedRow.t - 10],
+[gut1 - 6, bedRow.t + bedRow.h * 0.5],
+[gut1, bedRow.b + 24],
+[gut1 * 0.5, (bedRow.b + kouc.t) / 2 + 10],
+[kouc.l * 0.45, kouc.t + kouc.h * 0.55],
+[gut2 * 0.75, kouc.b + 34],
+[gut2, row2.t - 6],
+[gut2 + 6, row2.t + row2.h * 0.5],
+[gut2, row2.b + 20],
+[kres.l + (kres.r - kres.l) * 0.3, (row2.b + kres.t) / 2 + 14],
+[kres.l / 2, kres.t + kres.h * 0.5],
+[W * 0.55, (kres.b + jak.t) / 2],
+[(jak.r + W) / 2, jak.t + jak.h * 0.5],
+[W * 0.45, (jak.b + gal.t) / 2],
+[(label.l + label.r) / 2, gal.t + gal.h * 0.82],
+vitEnd
+];
+let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+for (let i = 0; i < pts.length - 1; i++) {
+const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, pts.length - 1)];
+const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+d += ' C' + c1[0].toFixed(1) + ' ' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ' ' + c2[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+}
+tPath.setAttribute('d', d);
+const s = root.querySelector('.lm-trail-start'), e = root.querySelector('.lm-trail-end');
+s.setAttribute('cx', pts[0][0]); s.setAttribute('cy', pts[0][1]);
+e.setAttribute('cx', pts[pts.length - 1][0]); e.setAttribute('cy', pts[pts.length - 1][1]);
+tLen = tPath.getTotalLength();
+tSamples = [];
+for (let k = 0; k <= 240; k++) { const L = tLen * k / 240; tSamples.push([L, tPath.getPointAtLength(L).y]); }
+tPath.style.strokeDasharray = tLen.toFixed(1);
+trail.classList.add('lm-ready');
+drawTrail();
+};
+const drawTrail = () => {
+if (!tSamples.length) return;
+const rr = root.getBoundingClientRect();
+const vh = window.innerHeight || 900;
+const yLim = -rr.top + vh * 0.82;
+let L = 0;
+for (let k = 0; k < tSamples.length; k++) { if (tSamples[k][1] <= yLim) L = tSamples[k][0]; else break; }
+tPath.style.strokeDashoffset = (tLen - L).toFixed(1);
+if (L >= tLen * 0.985) { const v = root.querySelector('.lm-vitruv'); if (v) v.classList.add('lm-drawn'); }
+};
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); drawTrail(); }); } };
 doc.addEventListener('scroll', onScroll, { passive: true, capture: true });
-window.addEventListener('resize', onScroll);
 update();
-const fallback = setTimeout(update, 2800);
+const wall = root.querySelector('.lm-wall');
+const lightWall = () => {
+if (!wall) return;
+const rr = root.getBoundingClientRect();
+const parts = [];
+root.querySelectorAll('.lm-hang').forEach((el) => {
+const r = el.getBoundingClientRect();
+if (!r.width) return;
+const cx = r.left - rr.left + r.width / 2, cy = r.top - rr.top + r.height / 2;
+parts.push('radial-gradient(' + Math.round(r.width * 0.95) + 'px ' + Math.round(r.height * 1.0) + 'px at ' + Math.round(cx) + 'px ' + Math.round(cy) + 'px, rgba(0,0,0,0.95), rgba(0,0,0,0))');
+});
+parts.push('linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45))');
+const m = parts.join(', ');
+wall.style.webkitMaskImage = m; wall.style.maskImage = m;
+};
+lightWall();
+const onResize = () => { onScroll(); lightWall(); buildTrail(); };
+buildTrail();
+window.addEventListener('load', buildTrail);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lightWall(); buildTrail(); });
+window.addEventListener('load', lightWall);
+window.addEventListener('resize', onResize);
+const fallback = setTimeout(() => { update(); lightWall(); buildTrail(); }, 2800);
 let raf = 0;
 if (hero && window.matchMedia && window.matchMedia('(hover: none)').matches) {
 const t0 = performance.now();
@@ -282,11 +418,12 @@ raf = requestAnimationFrame(drift);
 raf = requestAnimationFrame(drift);
 }
 cleanup.fn = () => {
-if (io) io.disconnect();
 clearTimeout(fallback);
 cancelAnimationFrame(raf);
 doc.removeEventListener('scroll', onScroll, { capture: true });
-window.removeEventListener('resize', onScroll);
+window.removeEventListener('resize', onResize);
+window.removeEventListener('load', lightWall);
+window.removeEventListener('load', buildTrail);
 };
 })();
 };
