@@ -6,164 +6,220 @@
 <title>Lux Manor · by Court of Moravia</title>
 <meta name="description" content="Tři dny na místě, které vzniklo jen pro vás. Lux Manor by Court of Moravia.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2a23">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#1d2a23}
 a{color:#f2c14e}a:hover{color:#f7d683}
 h1,h2{text-wrap:balance}p{text-wrap:pretty}
-.lm-veil{position:fixed;inset:0;z-index:60;background:#0b100d;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:lmVeil 2.4s ease forwards}
-.lm-veil>div{width:12px;height:12px;border-radius:50%;background:#f2c14e;animation:lmLamp 2.2s ease forwards}
-.lm-h1{animation:lmIn 1.4s ease 1.7s both}
-.lm-lit{-webkit-mask-image:radial-gradient(circle 360px at var(--lx,62%) var(--ly,46%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--lx,62%) var(--ly,46%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);animation:lmBreathe 7s ease-in-out infinite}
-.lm-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 20px rgba(5,8,6,.6)}
-.lm-btn{background:linear-gradient(#ebe8dc,#ebe8dc) no-repeat 0 0/0% 100%;transition:background-size .7s ease,color .7s ease}
-.lm-btn:hover{background-size:100% 100%;color:#1d2a23!important}
-.lm-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1px;transition:background-size .7s ease}
+.lm-sans{font-family:Jost,'Helvetica Neue',Arial,sans-serif}
+.lm-label{font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#f2c14e}
+.lm-veil{position:fixed;inset:0;z-index:60;background:#0b100d;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:lmVeil 2.6s ease forwards}
+.lm-veil>div{width:12px;height:12px;border-radius:50%;background:#f2c14e;animation:lmLamp 2.4s ease forwards}
+.lm-head{transition:background-color .6s ease,backdrop-filter .6s ease}
+.lm-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px 12px 18px;border-radius:999px;border:1px solid rgba(235,232,220,.35);color:#ebe8dc;text-decoration:none;font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;transition:border-color .8s ease,box-shadow .8s ease,color .8s ease}
+.lm-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 rgba(242,193,78,0);transition:box-shadow .8s ease}
+.lm-pill:hover{color:#ebe8dc;border-color:rgba(242,193,78,.7);box-shadow:0 0 40px rgba(242,193,78,.12)}
+.lm-pill:hover::before{box-shadow:0 0 14px 4px rgba(242,193,78,.55)}
+.lm-hero{min-height:clamp(640px,64vw,980px)}
+.lm-h1{animation:lmIn 1.6s ease 1.9s both}
+.lm-lit{-webkit-mask-image:radial-gradient(circle 380px at var(--lx,62%) var(--ly,46%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);mask-image:radial-gradient(circle 380px at var(--lx,62%) var(--ly,46%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);animation:lmBreathe 7s ease-in-out infinite}
+.lm-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 180px 30px rgba(5,8,6,.65)}
+.lm-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(29,42,35,.55) 0%,rgba(29,42,35,0) 18%,rgba(29,42,35,0) 52%,rgba(29,42,35,.85) 86%,#1d2a23 100%)}
+.lm-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1px;transition:background-size .8s ease}
 .lm-line:hover{background-size:100% 1px}
-.lm-art img{filter:brightness(.72);transition:filter 1.2s ease}.lm-art:hover img{filter:brightness(1)}
-.lm-js .lm-in{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s ease}.lm-js .lm-in.lm-show{opacity:1;transform:none}.lm-photo{will-change:transform;transform:scale(1.1)}.lm-head{transition:background-color .4s ease}
+.lm-dot{width:10px;height:10px;border-radius:50%;background:#f2c14e;box-shadow:0 0 18px 4px rgba(242,193,78,.35)}
+/* paintings */
+.lm-hang{position:relative;isolation:isolate;margin:0;display:flex;flex-direction:column;align-items:center}
+.lm-hang::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:-10%;bottom:-14%;background:radial-gradient(closest-side at 50% 40%,rgba(242,193,78,.12),rgba(242,193,78,.04) 50%,transparent 100%);opacity:0;transition:opacity 2.4s ease}
+.lm-on::before{opacity:1}
+.lm-lamp{position:relative;z-index:3;width:min(34%,220px);height:9px;margin-bottom:-3px;border-radius:5px 5px 9px 9px;background:linear-gradient(#ead08f,#9a7638 60%,#5c4526);box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.lm-lamp::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:16px;background:#7a5c2e;transform:translateX(-50%)}
+.lm-lamp::after{content:"";position:absolute;left:-60%;right:-60%;top:6px;height:min(340px,60vw);background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(255,214,120,.26),rgba(255,214,120,.07) 45%,transparent 75%);opacity:0;transition:opacity 2s ease .3s;pointer-events:none;mix-blend-mode:screen}
+.lm-on .lm-lamp::after{opacity:1}
+.lm-gilt{position:relative;width:100%;box-sizing:border-box;padding:clamp(9px,1.3vw,16px);background:linear-gradient(140deg,#5c4526 0%,#b08a4a 16%,#d9bd7a 30%,#9a7638 46%,#6b5129 60%,#b18e4c 78%,#5c4526 100%);box-shadow:0 0 0 1px #241a0e,inset 0 0 0 1px rgba(255,236,180,.45),inset 0 0 0 3px rgba(60,42,18,.55),0 40px 80px -20px rgba(0,0,0,.7),0 18px 30px rgba(0,0,0,.35)}
+.lm-liner{padding:clamp(4px,.5vw,7px);background:#16110a;box-shadow:inset 0 0 0 1px #4a3820,inset 0 3px 8px rgba(0,0,0,.7)}
+.lm-pic{position:relative;overflow:hidden;background:#0b100d;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.lm-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.8);transform:scale(1.06);transition:filter 2.4s ease,transform 3.2s ease}
+.lm-on .lm-pic img{filter:brightness(1) saturate(1);transform:scale(1)}
+.lm-pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(5,8,6,.55)}
+.lm-arch,.lm-arch>.lm-liner,.lm-arch .lm-pic{border-radius:50% 50% 4px 4px/34% 34% 4px 4px}
+.lm-oval,.lm-oval>.lm-liner,.lm-oval .lm-pic{border-radius:50%}
+.lm-plaque{padding:7px 18px;border-radius:2px;background:linear-gradient(140deg,#8a6a35,#d9bd7a 40%,#a88452 70%,#6e5228);color:#1b150c;font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.28em;box-shadow:inset 0 0 0 1px rgba(255,240,200,.4),0 6px 14px rgba(0,0,0,.4)}
+.lm-ancestor .lm-pic img{filter:brightness(.6) saturate(.8)}
+.lm-ancestor.lm-on .lm-pic img{filter:brightness(.82)}
+.lm-ancestor:hover .lm-pic img{filter:brightness(1)}
+/* path of light */
+.lm-path{position:relative}
+.lm-path::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:linear-gradient(to bottom,rgba(242,193,78,.6),rgba(242,193,78,.15) 70%,rgba(242,193,78,0))}
+.lm-step .lm-dot{transform:scale(.4);opacity:.3;transition:transform 1.4s ease,opacity 1.4s ease}
+.lm-step.lm-show .lm-dot{transform:none;opacity:1}
+.lm-glow{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.12),rgba(242,193,78,.035) 50%,transparent 100%)}
+.lm-js .lm-in{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity 1.6s ease,transform 1.6s ease,filter 1.6s ease}
+.lm-js .lm-in.lm-show{opacity:1;transform:none;filter:none}
+.lm-drift{will-change:transform}
 @keyframes lmVeil{0%,50%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes lmLamp{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1);box-shadow:0 0 90px 36px rgba(242,193,78,.38)}100%{opacity:0;box-shadow:0 0 180px 80px rgba(242,193,78,0)}}
 @keyframes lmBreathe{0%,100%{opacity:.75}50%{opacity:1}}
-@keyframes lmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes lmIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:700px){.lm-path::before{left:4px}.lm-wide{aspect-ratio:3/2!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lm-js .lm-in{opacity:1;transform:none;filter:none}}
+.lm-hero{min-height:max(640px,100svh)}
 </style>
 </head>
 <body>
-<div class="lm-root" style="background: #1d2a23; color: #ebe8dc; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7">
+<div class="lm-root" style="background: #1d2a23; color: #ebe8dc; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7; overflow-x: clip">
 <div class="lm-veil" aria-hidden="true"><div></div></div>
 <svg aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.08; mix-blend-mode: overlay"><filter id="lmGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#lmGrain)"></rect></svg>
 
-<header class="lm-head" style="position: sticky; top: 0; z-index: 10; background: #1d2a23; padding: 22px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+<header class="lm-head" style="position: sticky; top: 0; z-index: 10; padding: 18px clamp(20px, 5vw, 80px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
 <div style="display: flex; align-items: center; gap: 14px">
-<div style="width: 12px; height: 12px; border-radius: 50%; background: #f2c14e"></div>
-<div style="font-size: 15px; font-weight: 500; letter-spacing: 0.24em">LUX MANOR</div>
+<div class="lm-dot" style="width: 9px; height: 9px"></div>
+<div class="lm-sans" style="font-size: 13px; font-weight: 500; letter-spacing: 0.32em">LUX MANOR</div>
 </div>
-<a href="#kontakt" class="lm-btn" style="display: inline-block; padding: 12px 22px; border: 1px solid #ebe8dc; color: #ebe8dc; text-decoration: none; font-size: 13px; letter-spacing: 0.18em">NAPIŠTE MI</a>
+<a href="#kontakt" class="lm-pill">Napište mi</a>
 </header>
 
-<section class="lm-hero" style="position: relative; overflow: hidden; margin-top: -88px; min-height: 900px; display: flex; align-items: flex-end; background: #0b100d">
-<img src="img/dvere.jpg" alt="Tmavá chodba se starými obrazy a pootevřenými dveřmi, za kterými svítí teplé světlo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.45)">
+<section class="lm-hero" style="position: relative; overflow: hidden; margin-top: -84px; display: flex; align-items: flex-end; background: #0b100d">
+<img src="img/dvere.jpg" alt="Tmavá chodba se starými obrazy a pootevřenými dveřmi, za kterými svítí teplé světlo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.42)">
 <img src="img/dvere.jpg" alt="" aria-hidden="true" class="lm-lit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
 <div class="lm-vig"></div>
-<h1 class="lm-h1" style="position: relative; margin: 0; padding: 0 clamp(24px, 6vw, 96px) 110px; font-weight: 400; font-size: clamp(48px, 7vw, 104px); line-height: 1.04; letter-spacing: -0.01em; max-width: 1100px">Navenek je všechno <em style="font-style: italic">v pořádku.</em></h1>
-</section>
-
-<section style="padding: 170px clamp(24px, 6vw, 96px)">
-<div style="max-width: 760px; margin-left: clamp(0px, 18vw, 320px); display: flex; flex-direction: column; gap: 28px; font-size: 26px; line-height: 1.5">
-<p class="lm-in" style="margin: 0">Práce běží, lidé vás berou vážně a máte všechno, co potřebujete. A přesto nevíte, <em>k čemu</em> to celé je.</p>
-<p class="lm-in" style="margin: 0; color: #a9b4a8">Nikomu to neříkáte, protože by to znělo nevděčně.</p>
+<div class="lm-fade"></div>
+<div style="position: relative; width: 100%; box-sizing: border-box; padding: 0 clamp(20px, 5vw, 80px) clamp(72px, 9vw, 140px)">
+<h1 class="lm-h1" style="margin: 0; font-weight: 300; font-size: clamp(46px, 8vw, 124px); line-height: 1; letter-spacing: -0.02em; max-width: 1100px">Odpověď je <em style="font-style: italic; font-weight: 400">ve vás.</em></h1>
 </div>
 </section>
 
-<section style="background: #16201b; display: flex; flex-wrap: wrap; align-items: stretch">
-<div style="flex: 5 1 420px; min-height: 640px; background: #0f1612; position: relative; overflow: hidden">
-<img class="lm-photo" src="img/postel.jpg" alt="Rozestlaná postel s bílým povlečením v ranním světle u zelené stěny" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center">
-<div class="lm-vig"></div>
+<section style="padding: clamp(56px, 8vw, 120px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; justify-content: flex-end">
+<div style="max-width: 720px; display: flex; flex-direction: column; gap: 28px">
+<p class="lm-in" style="margin: 0; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.45; font-weight: 300">Na to, co <em>doopravdy</em> chcete, i na to, co je pro vás v životě opravdu důležité. Někdy ji přehluší úspěch, jindy chaos.</p>
+<p class="lm-in" style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); font-style: italic; color: #a9b4a8">Najít ji vyžaduje čas, ticho a světlo na správném místě.</p>
 </div>
-<div style="flex: 7 1 520px; padding: 140px clamp(24px, 6vw, 96px); display: flex; flex-direction: column; gap: 28px">
-<div style="font-size: 13px; letter-spacing: 0.22em; color: #f2c14e">PŘEDSTAVTE SI</div>
-<p class="lm-in" style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.3">Tři dny na místě, které vzniklo <em>jen pro vás.</em></p>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px, 5vw, 80px) clamp(80px, 9vw, 140px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 72px clamp(48px, 7vw, 112px)">
+<figure class="lm-hang lm-drift" data-depth="0.6" style="flex: 6 1 440px; min-width: 0">
+<div class="lm-lamp" aria-hidden="true"></div>
+<div class="lm-gilt"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 16 / 10"><img src="img/postel.jpg" alt="Rozestlaná postel s bílým povlečením v ranním světle u zelené stěny" style="object-position: 62% center"></div></div></div>
+</figure>
+<div style="flex: 5 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div class="lm-label">Představte si</div>
+<p class="lm-in" style="margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.22; font-weight: 300">Tři dny na místě, které vzniklo <em style="font-weight: 400">jen pro vás.</em></p>
 <p class="lm-in" style="margin: 0; color: #cfd4c8">Probudíte se a celý den patří jen vám. Lidé kolem vás jsou tam kvůli vám. Budete mít čas i společnost na otázky, které jinak odkládáte. Každá místnost, každý rozhovor i každá maličkost jsou připravené s jediným záměrem: abyste se na svůj život podívali z úplně nového místa. Vy v tom všem můžete prostě být.</p>
-<p class="lm-in" style="margin: 0; color: #cfd4c8">Koučink vás vede k cíli, terapie k porozumění tomu, co se stalo. Jen Lux Manor vás dokáže na tři dny přenést jinam. Domů si pak odvezete nový pohled na vlastní život.</p></div>
-</section>
-
-<section style="display: flex; flex-wrap: wrap; align-items: stretch">
-<div style="flex: 7 1 520px; padding: 180px clamp(24px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; gap: 32px">
-<div style="width: 12px; height: 12px; border-radius: 50%; background: #f2c14e"></div>
-<p class="lm-in" style="margin: 0; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.15">Odjedete s odpovědí na to, co <em>doopravdy</em> chcete.</p>
-<p class="lm-in" style="margin: 0; font-size: 26px; font-style: italic; color: #a9b4a8">Nebo s otázkou, která vás k ní dovede.</p>
 </div>
-<div style="flex: 5 1 420px; min-height: 640px; background: #0f1612; position: relative; overflow: hidden">
-<img class="lm-photo" src="img/rukopis.jpg" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-<div class="lm-vig"></div>
 </div>
 </section>
 
-<section style="min-height: 560px; background: #0f1612; position: relative; overflow: hidden">
-<img class="lm-photo" src="img/kreslo.jpg" alt="Kožené křeslo a rozsvícená lampa u okna za soumraku" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%">
-<div class="lm-vig"></div>
+<section style="padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
+<div style="max-width: 1320px; margin: 0 auto">
+<p class="lm-in" style="margin: 0 0 0 clamp(0px, 20vw - 80px, 260px); max-width: 680px; font-size: clamp(21px, 2vw, 26px); line-height: 1.6; font-weight: 300; color: #ebe8dc">Koučink vás vede k cíli, terapie k porozumění tomu, co se stalo. Jen Lux Manor vás dokáže na tři dny přenést jinam. Domů si pak odvezete nový pohled na vlastní život.</p>
+</div>
 </section>
 
-<section style="padding: 160px clamp(24px, 6vw, 96px)">
-<div style="display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
-<div style="flex: 1 1 260px; font-size: 13px; letter-spacing: 0.22em; color: #f2c14e; padding-top: 12px">JAK TO PROBÍHÁ</div>
-<ol style="margin: 0; padding: 0; list-style: none; flex: 3 1 560px; display: flex; flex-direction: column; gap: 52px">
-<li class="lm-in" style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 30px">Rozhovor</div>
+<section style="padding: 0 clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 72px clamp(48px, 7vw, 112px)">
+<div style="flex: 6 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
+<div class="lm-dot"></div>
+<p class="lm-in" style="margin: 0; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.12; font-weight: 300; letter-spacing: -0.01em">Odjedete s odpovědí na to, co <em style="font-weight: 400">doopravdy</em> chcete.</p>
+<p class="lm-in" style="margin: 0; font-size: clamp(21px, 2vw, 26px); font-style: italic; color: #a9b4a8">Nebo s otázkou, která vás k ní dovede.</p>
+</div>
+<figure class="lm-hang lm-drift" data-depth="0.9" style="flex: 4 1 320px; min-width: 0; max-width: 520px">
+<div class="lm-lamp" aria-hidden="true"></div>
+<div class="lm-gilt lm-arch"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/rukopis.jpg" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="object-position: 42% center"></div></div></div>
+</figure>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
+<figure class="lm-hang lm-drift" data-depth="0.4" style="max-width: 1180px; margin: 0 auto">
+<div class="lm-lamp" aria-hidden="true" style="width: min(24%, 260px)"></div>
+<div class="lm-gilt"><div class="lm-liner"><div class="lm-pic lm-wide" style="aspect-ratio: 21 / 10"><img src="img/kreslo.jpg" alt="Kožené křeslo a rozsvícená lampa u okna za soumraku" style="object-position: center 62%"></div></div></div>
+</figure>
+</section>
+
+<section style="padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div class="lm-label" style="flex: 1 1 240px; padding-top: 14px">Jak to probíhá</div>
+<ol class="lm-path" style="margin: 0; padding: 0; list-style: none; flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+<li class="lm-in lm-step" style="display: flex; gap: 32px; align-items: flex-start">
+<div class="lm-dot" style="flex: none; margin-top: 18px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: clamp(28px, 2.6vw, 36px); font-weight: 300; line-height: 1.2">Rozhovor</div>
 <p style="margin: 0; color: #cfd4c8; max-width: 620px">Společně posoudíme, jestli to pro vás má smysl.</p>
+</div>
 </li>
-<li class="lm-in" style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 30px"><em>Tři dny</em></div>
-<p style="margin: 0; color: #cfd4c8">Ve světě, který jsme postavili kolem vás.</p></li>
-<li class="lm-in" style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 30px">Návrat</div>
-<p style="margin: 0; color: #cfd4c8">Domů si odvezete všechno, co tam najdete.</p>
+<li class="lm-in lm-step" style="display: flex; gap: 32px; align-items: flex-start">
+<div class="lm-dot" style="flex: none; margin-top: 18px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: clamp(28px, 2.6vw, 36px); font-weight: 300; line-height: 1.2"><em style="font-weight: 400">Tři dny</em></div>
+<p style="margin: 0; color: #cfd4c8; max-width: 620px">Ve světě, který jsme postavili kolem vás.</p>
+</div>
+</li>
+<li class="lm-in lm-step" style="display: flex; gap: 32px; align-items: flex-start">
+<div class="lm-dot" style="flex: none; margin-top: 18px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: clamp(28px, 2.6vw, 36px); font-weight: 300; line-height: 1.2">Návrat</div>
+<p style="margin: 0; color: #cfd4c8; max-width: 620px">Domů si odvezete všechno, co tam najdete.</p>
+</div>
 </li>
 </ol>
 </div>
 </section>
 
-<section style="background: #16201b; padding: 160px clamp(24px, 6vw, 96px)">
-<div style="display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 20px">
-<div style="font-size: 13px; letter-spacing: 0.22em; color: #f2c14e">KDO ZA TÍM STOJÍ</div>
-<p style="margin: 0; font-style: italic; color: #cfd4c8">Lux Manor navrhují psychologové a tvůrci světů z Court of Moravia.</p>
+<section style="padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 20px">
+<div class="lm-label">Kdo za tím stojí</div>
+<p class="lm-in" style="margin: 0; font-size: 21px; font-style: italic; color: #cfd4c8">Lux Manor navrhují psychologové a tvůrci světů z Court of Moravia.</p>
 </div>
-<div style="flex: 3 1 560px; display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start">
-<figure class="lm-in lm-art" style="margin: 0 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
-<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/jezevec.jpg" alt="Portrét: Petr „Jezevec“ Pouchlý" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
-</div>
-<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">JEZEVEC</figcaption>
+<div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 48px 40px; align-items: start">
+<figure class="lm-hang lm-ancestor" style="gap: 22px">
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/jezevec.jpg" alt="Portrét: Petr „Jezevec“ Pouchlý" style="object-position: center 20%"></div></div></div>
+<figcaption class="lm-plaque">JEZEVEC</figcaption>
 </figure>
-<figure class="lm-in lm-art" style="margin: 56px 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
-<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/libor.jpg" alt="Portrét: Libor Komárek" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
-</div>
-<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">LIBOR</figcaption>
+<figure class="lm-hang lm-ancestor" style="gap: 22px; margin-top: 56px">
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/libor.jpg" alt="Portrét: Libor Komárek" style="object-position: center 20%"></div></div></div>
+<figcaption class="lm-plaque">LIBOR</figcaption>
 </figure>
-<figure class="lm-in lm-art" style="margin: 16px 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
-<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/ciki.jpg" alt="Portrét: Petr Kuběnský" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
-</div>
-<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">PETR</figcaption>
+<figure class="lm-hang lm-ancestor" style="gap: 22px; margin-top: 16px">
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/ciki.jpg" alt="Portrét: Petr Kuběnský" style="object-position: center 20%"></div></div></div>
+<figcaption class="lm-plaque">PETR</figcaption>
 </figure>
-<figure class="lm-in lm-art" style="margin: 72px 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
-<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/pepso.jpg" alt="Portrét: Peter „Pepso“ Horváth" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
-</div>
-<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">PEPSO</figcaption>
+<figure class="lm-hang lm-ancestor" style="gap: 22px; margin-top: 72px">
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/pepso.jpg" alt="Portrét: Peter „Pepso“ Horváth" style="object-position: center 20%"></div></div></div>
+<figcaption class="lm-plaque">PEPSO</figcaption>
 </figure>
 </div>
 </div>
 </section>
 
-<section id="kontakt" style="padding: 170px clamp(24px, 6vw, 96px)">
-<div style="display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
-<div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 17px; color: #a9b4a8">Začíná to rozhovorem. Cena na vyžádání.</p>
-<h2 class="lm-in" style="margin: 0; font-weight: 400; font-size: clamp(52px, 6.5vw, 92px); line-height: 1.04">Napište <em>mi.</em></h2>
+<section id="kontakt" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 45% 55% at 22% 62%, rgba(242,193,78,0.10), rgba(242,193,78,0.03) 50%, rgba(242,193,78,0) 100%); padding: clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px) clamp(100px, 12vw, 180px)">
+<div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
+<div style="flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p class="lm-sans" style="margin: 0; font-size: 15px; letter-spacing: 0.04em; color: #a9b4a8">Začíná to rozhovorem. Cena na vyžádání.</p>
+<h2 class="lm-in" style="margin: 0; font-weight: 300; font-size: clamp(54px, 7vw, 108px); line-height: 1; letter-spacing: -0.02em">Napište <em style="font-weight: 400">mi.</em></h2>
 </div>
-<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 24px">Pepso Horváth</div>
-<a href="mailto:pepso@courtofmoravia.com" class="lm-line" style="font-size: 19px; align-self: flex-start">pepso@courtofmoravia.com</a>
-<a href="tel:+420603101645" class="lm-line" style="font-size: 19px; color: #cfd4c8; align-self: flex-start">+420 603 101 645</a>
-<a href="tel:+421903976305" class="lm-line" style="font-size: 19px; color: #cfd4c8; align-self: flex-start">+421 903 976 305</a>
+<div class="lm-sans" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Literata, Georgia, serif; font-size: 24px">Pepso Horváth</div>
+<a href="mailto:pepso@courtofmoravia.com" class="lm-line" style="font-size: 17px; letter-spacing: 0.02em; align-self: flex-start">pepso@courtofmoravia.com</a>
+<a href="tel:+420603101645" class="lm-line" style="font-size: 17px; letter-spacing: 0.04em; color: #cfd4c8; align-self: flex-start">+420 603 101 645</a>
+<a href="tel:+421903976305" class="lm-line" style="font-size: 17px; letter-spacing: 0.04em; color: #cfd4c8; align-self: flex-start">+421 903 976 305</a>
 </div>
 </div>
 </section>
 
-<footer style="border-top: 1px solid #2c3a32; padding: 32px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #a9b4a8">
-<div style="letter-spacing: 0.24em">LUX MANOR</div>
-<div style="font-style: italic">by Court of Moravia</div>
+<footer class="lm-sans" style="padding: 36px clamp(20px, 5vw, 80px) 44px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #a9b4a8">
+<div style="letter-spacing: 0.32em">LUX MANOR</div>
+<div style="font-family: Literata, Georgia, serif; font-size: 15px; font-style: italic">by Court of Moravia</div>
 </footer>
 
 </div>
 <script>
 (function () {
-let io, onScroll, fallback;
 const init = () => {
 const heroEl = document.querySelector('.lm-hero');
 if (heroEl) heroEl.addEventListener('mousemove', (e) => {
@@ -171,42 +227,68 @@ const r = heroEl.getBoundingClientRect();
 heroEl.style.setProperty('--lx', (e.clientX - r.left) + 'px');
 heroEl.style.setProperty('--ly', (e.clientY - r.top) + 'px');
 });
-
+const cleanup = { fn: null };
+(() => {
 const doc = document;
 const root = doc.querySelector('.lm-root');
 if (!root) return;
 root.classList.add('lm-js');
 const items = Array.from(root.querySelectorAll('.lm-in'));
+const hangs = Array.from(root.querySelectorAll('.lm-hang'));
+const drifts = Array.from(root.querySelectorAll('.lm-drift'));
+const head = root.querySelector('.lm-head');
+const hero = root.querySelector('.lm-hero');
+let io = null;
 if ('IntersectionObserver' in window) {
 io = new IntersectionObserver((entries) => {
 entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('lm-show'); io.unobserve(en.target); } });
 }, { threshold: 0.15 });
 items.forEach((el) => io.observe(el));
 } else { items.forEach((el) => el.classList.add('lm-show')); }
-const photos = Array.from(root.querySelectorAll('.lm-photo'));
-const head = root.querySelector('.lm-head');
-const hero = root.querySelector('.lm-hero');
 let ticking = false;
 const update = () => {
 ticking = false;
 const vh = window.innerHeight || 900;
-items.forEach((el) => { if (!el.classList.contains('lm-show') && el.getBoundingClientRect().top < vh * 0.92) el.classList.add('lm-show'); });
-photos.forEach((img) => {
-const r = img.parentElement.getBoundingClientRect();
-if (r.bottom < -200 || r.top > vh + 200) return;
+items.forEach((el) => { if (!el.classList.contains('lm-show') && el.getBoundingClientRect().top < vh * 0.9) el.classList.add('lm-show'); });
+hangs.forEach((el) => { if (!el.classList.contains('lm-on')) { const r = el.getBoundingClientRect(); if (r.top < vh * 0.78 && r.bottom > 0) el.classList.add('lm-on'); } });
+drifts.forEach((el) => {
+const r = el.getBoundingClientRect();
+if (r.bottom < -300 || r.top > vh + 300) return;
 const p = ((r.top + r.height / 2) - vh / 2) / vh;
-img.style.transform = 'translateY(' + (p * -7).toFixed(2) + '%) scale(' + (1.1 - Math.min(Math.max(1 - Math.abs(p), 0), 1) * 0.06).toFixed(3) + ')';
+const d = parseFloat(el.getAttribute('data-depth') || '0.5');
+el.style.transform = 'translateY(' + (p * -44 * d).toFixed(1) + 'px)';
 });
 if (head && hero) {
-const t = Math.min(Math.max(-hero.getBoundingClientRect().top / 500, 0), 1);
-head.style.backgroundColor = 'rgba(29,42,35,' + t.toFixed(2) + ')';
+const t = Math.min(Math.max(-hero.getBoundingClientRect().top / 420, 0), 1);
+head.style.backgroundColor = 'rgba(29,42,35,' + (t * 0.86).toFixed(2) + ')';
+const b = t > 0.05 ? 'blur(14px)' : 'none';
+head.style.backdropFilter = b; head.style.webkitBackdropFilter = b;
 }
 };
-onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 doc.addEventListener('scroll', onScroll, { passive: true, capture: true });
 window.addEventListener('resize', onScroll);
 update();
-fallback = setTimeout(update, 2600);
+const fallback = setTimeout(update, 2800);
+let raf = 0;
+if (hero && window.matchMedia && window.matchMedia('(hover: none)').matches) {
+const t0 = performance.now();
+const drift = (now) => {
+const s = (now - t0) / 1000;
+hero.style.setProperty('--lx', (60 + Math.sin(s * 0.35) * 14).toFixed(2) + '%');
+hero.style.setProperty('--ly', (46 + Math.sin(s * 0.23 + 1.2) * 10).toFixed(2) + '%');
+raf = requestAnimationFrame(drift);
+};
+raf = requestAnimationFrame(drift);
+}
+cleanup.fn = () => {
+if (io) io.disconnect();
+clearTimeout(fallback);
+cancelAnimationFrame(raf);
+doc.removeEventListener('scroll', onScroll, { capture: true });
+window.removeEventListener('resize', onScroll);
+};
+})();
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
