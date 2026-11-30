@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lux Manor · by Court of Moravia</title>
+<meta name="description" content="Tři dny na místě, které vzniklo jen pro vás. Lux Manor by Court of Moravia.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1d2a23}
+a{color:#f2c14e}a:hover{color:#f7d683}
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+.lm-veil{position:fixed;inset:0;z-index:60;background:#0b100d;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:lmVeil 2.4s ease forwards}
+.lm-veil>div{width:12px;height:12px;border-radius:50%;background:#f2c14e;animation:lmLamp 2.2s ease forwards}
+.lm-h1{animation:lmIn 1.4s ease 1.7s both}
+.lm-lit{-webkit-mask-image:radial-gradient(circle 360px at var(--lx,62%) var(--ly,46%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--lx,62%) var(--ly,46%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);animation:lmBreathe 7s ease-in-out infinite}
+.lm-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 20px rgba(5,8,6,.6)}
+.lm-btn{background:linear-gradient(#ebe8dc,#ebe8dc) no-repeat 0 0/0% 100%;transition:background-size .7s ease,color .7s ease}
+.lm-btn:hover{background-size:100% 100%;color:#1d2a23!important}
+.lm-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1px;transition:background-size .7s ease}
+.lm-line:hover{background-size:100% 1px}
+.lm-art img{filter:brightness(.72);transition:filter 1.2s ease}.lm-art:hover img{filter:brightness(1)}
+.lm-js .lm-in{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s ease}.lm-js .lm-in.lm-show{opacity:1;transform:none}.lm-photo{will-change:transform;transform:scale(1.1)}.lm-head{transition:background-color .4s ease}
+@keyframes lmVeil{0%,50%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes lmLamp{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1);box-shadow:0 0 90px 36px rgba(242,193,78,.38)}100%{opacity:0;box-shadow:0 0 180px 80px rgba(242,193,78,0)}}
+@keyframes lmBreathe{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes lmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="lm-root" style="background: #1d2a23; color: #ebe8dc; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7">
+<div class="lm-veil" aria-hidden="true"><div></div></div>
+<svg aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.08; mix-blend-mode: overlay"><filter id="lmGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#lmGrain)"></rect></svg>
+
+<header class="lm-head" style="position: sticky; top: 0; z-index: 10; background: #1d2a23; padding: 22px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 12px; height: 12px; border-radius: 50%; background: #f2c14e"></div>
+<div style="font-size: 15px; font-weight: 500; letter-spacing: 0.24em">LUX MANOR</div>
+</div>
+<a href="#kontakt" class="lm-btn" style="display: inline-block; padding: 12px 22px; border: 1px solid #ebe8dc; color: #ebe8dc; text-decoration: none; font-size: 13px; letter-spacing: 0.18em">NAPIŠTE MI</a>
+</header>
+
+<section class="lm-hero" style="position: relative; overflow: hidden; margin-top: -88px; min-height: 900px; display: flex; align-items: flex-end; background: #0b100d">
+<img src="img/dvere.jpg" alt="Tmavá chodba se starými obrazy a pootevřenými dveřmi, za kterými svítí teplé světlo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.45)">
+<img src="img/dvere.jpg" alt="" aria-hidden="true" class="lm-lit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<div class="lm-vig"></div>
+<h1 class="lm-h1" style="position: relative; margin: 0; padding: 0 clamp(24px, 6vw, 96px) 110px; font-weight: 400; font-size: clamp(48px, 7vw, 104px); line-height: 1.04; letter-spacing: -0.01em; max-width: 1100px">Navenek je všechno <em style="font-style: italic">v pořádku.</em></h1>
+</section>
+
+<section style="padding: 170px clamp(24px, 6vw, 96px)">
+<div style="max-width: 760px; margin-left: clamp(0px, 18vw, 320px); display: flex; flex-direction: column; gap: 28px; font-size: 26px; line-height: 1.5">
+<p class="lm-in" style="margin: 0">Práce běží, lidé vás berou vážně a máte všechno, co potřebujete. A přesto nevíte, <em>k čemu</em> to celé je.</p>
+<p class="lm-in" style="margin: 0; color: #a9b4a8">Nikomu to neříkáte, protože by to znělo nevděčně.</p>
+</div>
+</section>
+
+<section style="background: #16201b; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 5 1 420px; min-height: 640px; background: #0f1612; position: relative; overflow: hidden">
+<img class="lm-photo" src="img/postel.jpg" alt="Rozestlaná postel s bílým povlečením v ranním světle u zelené stěny" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center">
+<div class="lm-vig"></div>
+</div>
+<div style="flex: 7 1 520px; padding: 140px clamp(24px, 6vw, 96px); display: flex; flex-direction: column; gap: 28px">
+<div style="font-size: 13px; letter-spacing: 0.22em; color: #f2c14e">PŘEDSTAVTE SI</div>
+<p class="lm-in" style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.3">Tři dny na místě, které vzniklo <em>jen pro vás.</em></p>
+<p class="lm-in" style="margin: 0; color: #cfd4c8">Probudíte se a celý den patří jen vám. Lidé kolem vás jsou tam kvůli vám. Budete mít čas i společnost na otázky, které jinak odkládáte. Každá místnost, každý rozhovor i každá maličkost jsou připravené s jediným záměrem: abyste se na svůj život podívali z úplně nového místa. Vy v tom všem můžete prostě být.</p>
+<p class="lm-in" style="margin: 0; color: #cfd4c8">Koučink vás vede k cíli, terapie k porozumění tomu, co se stalo. Jen Lux Manor vás dokáže na tři dny přenést jinam. Domů si pak odvezete nový pohled na vlastní život.</p></div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 7 1 520px; padding: 180px clamp(24px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; gap: 32px">
+<div style="width: 12px; height: 12px; border-radius: 50%; background: #f2c14e"></div>
+<p class="lm-in" style="margin: 0; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.15">Odjedete s odpovědí na to, co <em>doopravdy</em> chcete.</p>
+<p class="lm-in" style="margin: 0; font-size: 26px; font-style: italic; color: #a9b4a8">Nebo s otázkou, která vás k ní dovede.</p>
+</div>
+<div style="flex: 5 1 420px; min-height: 640px; background: #0f1612; position: relative; overflow: hidden">
+<img class="lm-photo" src="img/rukopis.jpg" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<div class="lm-vig"></div>
+</div>
+</section>
+
+<section style="min-height: 560px; background: #0f1612; position: relative; overflow: hidden">
+<img class="lm-photo" src="img/kreslo.jpg" alt="Kožené křeslo a rozsvícená lampa u okna za soumraku" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%">
+<div class="lm-vig"></div>
+</section>
+
+<section style="padding: 160px clamp(24px, 6vw, 96px)">
+<div style="display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
+<div style="flex: 1 1 260px; font-size: 13px; letter-spacing: 0.22em; color: #f2c14e; padding-top: 12px">JAK TO PROBÍHÁ</div>
+<ol style="margin: 0; padding: 0; list-style: none; flex: 3 1 560px; display: flex; flex-direction: column; gap: 52px">
+<li class="lm-in" style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 30px">Rozhovor</div>
+<p style="margin: 0; color: #cfd4c8; max-width: 620px">Společně posoudíme, jestli to pro vás má smysl.</p>
+</li>
+<li class="lm-in" style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 30px"><em>Tři dny</em></div>
+<p style="margin: 0; color: #cfd4c8">Ve světě, který jsme postavili kolem vás.</p></li>
+<li class="lm-in" style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 30px">Návrat</div>
+<p style="margin: 0; color: #cfd4c8">Domů si odvezete všechno, co tam najdete.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section style="background: #16201b; padding: 160px clamp(24px, 6vw, 96px)">
+<div style="display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; letter-spacing: 0.22em; color: #f2c14e">KDO ZA TÍM STOJÍ</div>
+<p style="margin: 0; font-style: italic; color: #cfd4c8">Lux Manor navrhují psychologové a tvůrci světů z Court of Moravia.</p>
+</div>
+<div style="flex: 3 1 560px; display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start">
+<figure class="lm-in lm-art" style="margin: 0 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
+<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/jezevec.jpg" alt="Portrét: Petr „Jezevec“ Pouchlý" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
+</div>
+<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">JEZEVEC</figcaption>
+</figure>
+<figure class="lm-in lm-art" style="margin: 56px 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
+<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/libor.jpg" alt="Portrét: Libor Komárek" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
+</div>
+<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">LIBOR</figcaption>
+</figure>
+<figure class="lm-in lm-art" style="margin: 16px 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
+<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/ciki.jpg" alt="Portrét: Petr Kuběnský" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
+</div>
+<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">PETR</figcaption>
+</figure>
+<figure class="lm-in lm-art" style="margin: 72px 0 0; flex: 1 1 170px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div style="width: 100%; box-sizing: border-box; padding: 16px; background: #10170f; border: 3px solid #a88452; box-shadow: inset 0 0 0 1px #5c4526, 0 0 0 1px #2b2114, 0 28px 50px rgba(0, 0, 0, 0.5)">
+<div style="aspect-ratio: 4 / 5; overflow: hidden; box-shadow: inset 0 0 0 1px #3d3020"><img src="img/pepso.jpg" alt="Portrét: Peter „Pepso“ Horváth" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></div>
+</div>
+<figcaption style="padding: 6px 16px; background: #a88452; color: #1b150c; font-size: 12px; letter-spacing: 0.22em; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35)">PEPSO</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="kontakt" style="padding: 170px clamp(24px, 6vw, 96px)">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end">
+<div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 17px; color: #a9b4a8">Začíná to rozhovorem. Cena na vyžádání.</p>
+<h2 class="lm-in" style="margin: 0; font-weight: 400; font-size: clamp(52px, 6.5vw, 92px); line-height: 1.04">Napište <em>mi.</em></h2>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 24px">Pepso Horváth</div>
+<a href="mailto:pepso@courtofmoravia.com" class="lm-line" style="font-size: 19px; align-self: flex-start">pepso@courtofmoravia.com</a>
+<a href="tel:+420603101645" class="lm-line" style="font-size: 19px; color: #cfd4c8; align-self: flex-start">+420 603 101 645</a>
+<a href="tel:+421903976305" class="lm-line" style="font-size: 19px; color: #cfd4c8; align-self: flex-start">+421 903 976 305</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #2c3a32; padding: 32px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #a9b4a8">
+<div style="letter-spacing: 0.24em">LUX MANOR</div>
+<div style="font-style: italic">by Court of Moravia</div>
+</footer>
+
+</div>
+<script>
+(function () {
+let io, onScroll, fallback;
+const init = () => {
+const heroEl = document.querySelector('.lm-hero');
+if (heroEl) heroEl.addEventListener('mousemove', (e) => {
+const r = heroEl.getBoundingClientRect();
+heroEl.style.setProperty('--lx', (e.clientX - r.left) + 'px');
+heroEl.style.setProperty('--ly', (e.clientY - r.top) + 'px');
+});
+
+const doc = document;
+const root = doc.querySelector('.lm-root');
+if (!root) return;
+root.classList.add('lm-js');
+const items = Array.from(root.querySelectorAll('.lm-in'));
+if ('IntersectionObserver' in window) {
+io = new IntersectionObserver((entries) => {
+entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('lm-show'); io.unobserve(en.target); } });
+}, { threshold: 0.15 });
+items.forEach((el) => io.observe(el));
+} else { items.forEach((el) => el.classList.add('lm-show')); }
+const photos = Array.from(root.querySelectorAll('.lm-photo'));
+const head = root.querySelector('.lm-head');
+const hero = root.querySelector('.lm-hero');
+let ticking = false;
+const update = () => {
+ticking = false;
+const vh = window.innerHeight || 900;
+items.forEach((el) => { if (!el.classList.contains('lm-show') && el.getBoundingClientRect().top < vh * 0.92) el.classList.add('lm-show'); });
+photos.forEach((img) => {
+const r = img.parentElement.getBoundingClientRect();
+if (r.bottom < -200 || r.top > vh + 200) return;
+const p = ((r.top + r.height / 2) - vh / 2) / vh;
+img.style.transform = 'translateY(' + (p * -7).toFixed(2) + '%) scale(' + (1.1 - Math.min(Math.max(1 - Math.abs(p), 0), 1) * 0.06).toFixed(3) + ')';
+});
+if (head && hero) {
+const t = Math.min(Math.max(-hero.getBoundingClientRect().top / 500, 0), 1);
+head.style.backgroundColor = 'rgba(29,42,35,' + t.toFixed(2) + ')';
+}
+};
+onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+doc.addEventListener('scroll', onScroll, { passive: true, capture: true });
+window.addEventListener('resize', onScroll);
+update();
+fallback = setTimeout(update, 2600);
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
