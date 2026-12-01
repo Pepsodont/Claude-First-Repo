@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1d2a23">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&family=Jost:wght@400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#1d2a23}
 a{color:#f2c14e}a:hover{color:#f7d683}
@@ -73,6 +73,21 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 .lm-vitruv.lm-drawn .lm-v7{transition-delay:3.8s}
 .lm-vitruv.lm-drawn .lm-v8{transition-delay:4.4s}
 @media (max-width:899px){.lm-vitruv-wrap{display:none!important}}
+/* scroll cue in hero */
+.lm-cue{animation:lmIn 1.6s ease 3.2s both;transition:opacity .6s ease}
+.lm-cue-line{position:relative;width:1px;height:clamp(40px,5vw,60px);background:linear-gradient(rgba(235,232,220,.28),rgba(235,232,220,.04))}
+.lm-cue-line::after{content:"";position:absolute;left:50%;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#f2c14e;box-shadow:0 0 10px 3px rgba(242,193,78,.45);animation:lmDrip 2.8s ease-in-out 3.6s infinite both}
+@keyframes lmDrip{0%{top:0;opacity:0}15%{opacity:1}75%{opacity:1}100%{top:100%;opacity:0}}
+/* handwritten questions on the wall */
+.lm-note{margin:0;max-width:320px;font-family:Caveat,'Segoe Script','Bradley Hand',cursive;font-size:clamp(25px,2.2vw,32px);font-weight:400;line-height:1.18;color:#f2c14e;opacity:.82;transform:rotate(-2.5deg);transform-origin:left center}
+.lm-note-r{transform:rotate(1.8deg)}
+.lm-note-side{margin:28px clamp(20px,5vw,80px) 0;text-align:left}
+.lm-note-q1{margin-left:auto;text-align:right;transform:rotate(2deg);transform-origin:right center}
+@media (min-width:1280px){
+.lm-note-side{position:absolute;top:50%;margin:0;width:min(300px,calc(100% - 1080px))}
+.lm-note-q1{right:clamp(32px,4vw,72px);transform:translateY(-50%) rotate(2deg)}
+.lm-note-q2{left:clamp(32px,4vw,72px);width:min(320px,calc(100% - 1040px));transform:translateY(-50%) rotate(-2.5deg)}
+}
 /* path of light */
 .lm-path{position:relative}
 .lm-path::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:linear-gradient(to bottom,rgba(242,193,78,.6),rgba(242,193,78,.15) 70%,rgba(242,193,78,0))}
@@ -109,12 +124,16 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <img src="img/dvere.jpg" alt="" aria-hidden="true" class="lm-lit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
 <div class="lm-vig"></div>
 <div class="lm-fade"></div>
-<div style="position: relative; width: 100%; box-sizing: border-box; padding: 0 clamp(20px, 5vw, 80px) clamp(72px, 9vw, 140px)">
+<div style="position: relative; width: 100%; box-sizing: border-box; padding: 0 clamp(20px, 5vw, 80px) clamp(112px, 10vw, 150px)">
 <h1 class="lm-h1" style="margin: 0; font-weight: 300; font-size: clamp(46px, 8vw, 124px); line-height: 1; letter-spacing: -0.02em; max-width: 1100px">Odpověď najdete <em style="color: #f2c14e; font-style: italic; font-weight: 400">uvnitř</em>.</h1>
+</div>
+<div class="lm-cue" aria-hidden="true" style="position: absolute; left: 50%; bottom: clamp(14px, 2vw, 28px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="font-size: 15px; font-style: italic; letter-spacing: 0.02em; color: #cfd4c8">Pojďte dál</span>
+<div class="lm-cue-line"></div>
 </div>
 </section>
 
-<section style="padding: clamp(24px, 4vw, 56px) 0 clamp(100px, 12vw, 170px)">
+<section style="position: relative; padding: clamp(24px, 4vw, 56px) 0 clamp(100px, 12vw, 170px)">
 <div class="lm-room lm-room-l" style="width: min(calc(100% - 12px), 1060px); margin-right: auto; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(28px, 4vw, 64px) clamp(48px, 7vw, 104px) clamp(20px, 5vw, 80px); display: flex; gap: clamp(20px, 3vw, 40px)">
 <div class="lm-mark" aria-hidden="true"><div class="lm-dot"></div></div>
 <div style="max-width: 760px; display: flex; flex-direction: column; gap: 28px">
@@ -122,6 +141,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <p class="lm-in" style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); font-style: italic; color: #a9b4a8">Najít tuto odpověď si vyžaduje čas, ticho a světlo na správném místě.</p>
 </div>
 </div>
+<p class="lm-note lm-note-side lm-note-q1 lm-in">Kdy jste se naposledy cítili úplně sami sebou?</p>
 </section>
 
 <section style="padding: 0 clamp(20px, 5vw, 80px) clamp(80px, 9vw, 140px)">
@@ -137,11 +157,12 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 </div>
 </section>
 
-<section style="padding: clamp(20px, 4vw, 48px) 0 clamp(100px, 12vw, 170px)">
+<section style="position: relative; padding: clamp(20px, 4vw, 48px) 0 clamp(100px, 12vw, 170px)">
 <div class="lm-room lm-room-r" style="width: min(calc(100% - 12px), 980px); margin-left: auto; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(20px, 5vw, 80px) clamp(48px, 7vw, 104px) clamp(28px, 4vw, 64px); display: flex; gap: clamp(20px, 3vw, 40px)">
 <div class="lm-mark" aria-hidden="true"><div class="lm-dot"></div></div>
 <p class="lm-in" style="margin: 0; max-width: 680px; font-size: clamp(21px, 2vw, 26px); line-height: 1.6; font-weight: 300; color: #ebe8dc">Koučink vás vede k cíli, terapie k porozumění tomu, co se stalo. Jen Lux Manor vás dokáže na tři dny přenést <em style="color: #f2c14e; font-style: italic">jinam</em>. Domů si pak odvezete nový pohled na vlastní život.</p>
 </div>
+<p class="lm-note lm-note-side lm-note-q2 lm-in">Komu se ve svém životě nejvíc snažíte zavděčit?</p>
 </section>
 
 <section style="padding: 0 clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
@@ -150,6 +171,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <div class="lm-dot"></div>
 <p class="lm-in" style="margin: 0; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.12; font-weight: 300; letter-spacing: -0.01em">Odjedete s odpovědí na to, co <em style="font-weight: 400">doopravdy</em> chcete.</p>
 <p class="lm-in" style="margin: 0; font-size: clamp(21px, 2vw, 26px); font-style: italic; color: #a9b4a8">Nebo s otázkou, která vás k odpovědi dovede.</p>
+<p class="lm-note lm-note-r lm-in" style="margin-top: 8px">Co by vám dnes řekl ten, kým jste chtěli být ve dvaceti?</p>
 </div>
 <figure class="lm-hang lm-drift" data-depth="0.9" style="flex: 4 1 320px; min-width: 0; max-width: 520px">
 <div class="lm-gilt lm-arch"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/rukopis.jpg" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="object-position: 42% center"></div></div></div>
@@ -197,6 +219,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 20px">
 <div class="lm-label">Kdo za tím stojí</div>
 <p class="lm-in" style="margin: 0; font-size: 21px; font-style: italic; color: #cfd4c8">Lux Manor navrhují psychologové a tvůrci světů z Court of Moravia.</p>
+<p class="lm-note lm-in" style="margin-top: 20px">O čem byste dokázali mluvit hodinu bez přípravy?</p>
 </div>
 <div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 48px 40px; align-items: start">
 <figure class="lm-hang lm-ancestor" style="gap: 22px">
@@ -306,6 +329,7 @@ el.style.transform = 'translateY(' + (p * -44 * d).toFixed(1) + 'px)';
 if (head && hero) {
 const t = Math.min(Math.max(-hero.getBoundingClientRect().top / 420, 0), 1);
 head.style.backgroundColor = 'rgba(29,42,35,' + (t * 0.86).toFixed(2) + ')';
+const cue = root.querySelector('.lm-cue'); if (cue) cue.style.opacity = Math.max(0, 1 - t * 4).toFixed(2);
 const b = t > 0.05 ? 'blur(14px)' : 'none';
 head.style.backdropFilter = b; head.style.webkitBackdropFilter = b;
 }
@@ -331,15 +355,16 @@ const grid = anc.parentElement, gal = rel(grid), label = rel(grid.previousElemen
 const vitEl = root.querySelector('.lm-vitruv');
 const vr = vitEl ? rel(vitEl) : null;
 const vitEnd = vr && vr.r - vr.l > 20 ? [(vr.l + vr.r) / 2, vr.t + vr.h * 78 / 400] : [kon.l / 2, kon.t + kon.h * 0.46];
+const sideNote = (sel) => { const el = root.querySelector(sel); if (!el || getComputedStyle(el).position !== 'absolute') return null; return rel(el); };
+const q1 = sideNote('.lm-note-q1'), q2 = sideNote('.lm-note-q2');
 const gut1 = (bedFig.r + bedText.l) / 2, gut2 = (row2Text.r + rukFig.l) / 2;
 const pts = [
-[intro.r + 56, intro.t + intro.h * 0.42],
+(q1 ? [q1.l + (q1.r - q1.l) * 0.35, q1.b + 30] : [intro.r + 56, intro.t + intro.h * 0.42]),
 [(intro.r + W) / 2 + 20, intro.b + 10],
 [gut1, bedRow.t - 10],
 [gut1 - 6, bedRow.t + bedRow.h * 0.5],
 [gut1, bedRow.b + 24],
-[gut1 * 0.5, (bedRow.b + kouc.t) / 2 + 10],
-[kouc.l * 0.45, kouc.t + kouc.h * 0.55],
+...(q2 ? [[(q2.r + kouc.l) / 2, (bedRow.b + kouc.t) / 2 + 10], [(q2.r + kouc.l) / 2 + 4, (q2.t + q2.b) / 2], [(q2.l + q2.r) / 2, q2.b + 36]] : [[gut1 * 0.5, (bedRow.b + kouc.t) / 2 + 10], [kouc.l * 0.45, kouc.t + kouc.h * 0.55]]),
 [gut2 * 0.75, kouc.b + 34],
 [gut2, row2.t - 6],
 [gut2 + 6, row2.t + row2.h * 0.5],
@@ -349,7 +374,8 @@ const pts = [
 [W * 0.55, (kres.b + jak.t) / 2],
 [(jak.r + W) / 2, jak.t + jak.h * 0.5],
 [W * 0.45, (jak.b + gal.t) / 2],
-[(label.l + label.r) / 2, gal.t + gal.h * 0.82],
+[(label.r + gal.l) / 2, label.t + label.h * 0.45],
+[(label.l + label.r) / 2, label.b + 44],
 vitEnd
 ];
 let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
