@@ -92,7 +92,14 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 .lm-path{position:relative}
 .lm-path::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:linear-gradient(to bottom,rgba(242,193,78,.6),rgba(242,193,78,.15) 70%,rgba(242,193,78,0))}
 .lm-glow{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.12),rgba(242,193,78,.035) 50%,transparent 100%)}
-@supports (animation-timeline: view()){.lm-in{animation:lmReveal linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+.lm-pre{opacity:0;transform:translateY(18px)}
+.lm-rise{animation:lmRise 1.3s cubic-bezier(.2,.7,.2,1) both}
+@media (min-width:900px){.lm-rise{animation-name:lmRiseBlur}}
+@keyframes lmRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes lmRiseBlur{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.lm-pic img{transition:opacity 1s ease}
+.lm-pic img.lm-wait{opacity:0}
+@media (max-width:899px){.lm-grain{mix-blend-mode:normal!important;opacity:.045!important}.lm-head{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 .lm-drift{will-change:transform}
 @keyframes lmVeil{0%,50%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes lmLamp{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1);box-shadow:0 0 90px 36px rgba(242,193,78,.38)}100%{opacity:0;box-shadow:0 0 180px 80px rgba(242,193,78,0)}}
@@ -109,7 +116,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <div class="lm-veil" aria-hidden="true"><div></div></div>
 <div class="lm-wall" aria-hidden="true"></div>
 <svg class="lm-trail" aria-hidden="true"><path class="lm-trail-path" fill="none" stroke="#f2c14e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><circle class="lm-trail-start" r="3" fill="#f2c14e"></circle><circle class="lm-trail-end" r="4.5" fill="#f2c14e"></circle></svg>
-<svg aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.08; mix-blend-mode: overlay"><filter id="lmGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#lmGrain)"></rect></svg>
+<svg class="lm-grain" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.08; mix-blend-mode: overlay"><filter id="lmGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#lmGrain)"></rect></svg>
 
 <header class="lm-head" style="position: sticky; top: 0; z-index: 10; padding: 18px clamp(20px, 5vw, 80px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
 <div style="display: flex; align-items: center; gap: 14px">
@@ -120,8 +127,8 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 </header>
 
 <section class="lm-hero" style="position: relative; overflow: hidden; margin-top: -84px; display: flex; align-items: flex-end; background: #0b100d">
-<img src="img/dvere.jpg" alt="Tmavá chodba se starými obrazy a pootevřenými dveřmi, za kterými svítí teplé světlo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.42)">
-<img src="img/dvere.jpg" alt="" aria-hidden="true" class="lm-lit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<img src="img/dvere.jpg" srcset="img/dvere-1200.jpg 1200w, img/dvere.jpg 2400w" sizes="100vw" decoding="async" alt="Tmavá chodba se starými obrazy a pootevřenými dveřmi, za kterými svítí teplé světlo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.42)">
+<img src="img/dvere.jpg" srcset="img/dvere-1200.jpg 1200w, img/dvere.jpg 2400w" sizes="100vw" decoding="async" alt="" aria-hidden="true" class="lm-lit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
 <div class="lm-vig"></div>
 <div class="lm-fade"></div>
 <div style="position: relative; width: 100%; box-sizing: border-box; padding: 0 clamp(20px, 5vw, 80px) clamp(112px, 10vw, 150px)">
@@ -147,7 +154,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <section style="padding: 0 clamp(20px, 5vw, 80px) clamp(80px, 9vw, 140px)">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 72px clamp(48px, 7vw, 112px)">
 <figure class="lm-hang lm-drift" data-depth="0.6" style="flex: 6 1 440px; min-width: 0">
-<div class="lm-gilt"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 16 / 10"><img src="img/postel.jpg" alt="Rozestlaná postel s bílým povlečením v ranním světle u zelené stěny" style="object-position: 62% center"></div></div></div>
+<div class="lm-gilt"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 16 / 10"><img src="img/postel.jpg" srcset="img/postel-1200.jpg 1200w, img/postel.jpg 2400w" sizes="(max-width: 900px) 100vw, 50vw" decoding="async" loading="lazy" alt="Rozestlaná postel s bílým povlečením v ranním světle u zelené stěny" style="object-position: 62% center"></div></div></div>
 </figure>
 <div style="flex: 5 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <div class="lm-label">Představte si</div>
@@ -174,14 +181,14 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 <p class="lm-note lm-note-r lm-in" style="margin-top: 8px">Co by vám dnes řekl ten, kým jste chtěli být ve dvaceti?</p>
 </div>
 <figure class="lm-hang lm-drift" data-depth="0.9" style="flex: 4 1 320px; min-width: 0; max-width: 520px">
-<div class="lm-gilt lm-arch"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/rukopis.jpg" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="object-position: 42% center"></div></div></div>
+<div class="lm-gilt lm-arch"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/rukopis.jpg" srcset="img/rukopis-1200.jpg 1200w, img/rukopis.jpg 2400w" sizes="(max-width: 900px) 100vw, 36vw" decoding="async" loading="lazy" alt="Otevřený rukopis s plnicím perem na dřevěném stole, vedle lampa" style="object-position: 42% center"></div></div></div>
 </figure>
 </div>
 </section>
 
 <section style="padding: 0 clamp(20px, 5vw, 80px) clamp(120px, 14vw, 200px)">
 <figure class="lm-hang lm-drift" data-depth="0.4" style="max-width: 1180px; margin: 0 auto">
-<div class="lm-gilt"><div class="lm-liner"><div class="lm-pic lm-wide" style="aspect-ratio: 21 / 10"><img src="img/kreslo.jpg" alt="Kožené křeslo a rozsvícená lampa u okna za soumraku" style="object-position: center 62%"></div></div></div>
+<div class="lm-gilt"><div class="lm-liner"><div class="lm-pic lm-wide" style="aspect-ratio: 21 / 10"><img src="img/kreslo.jpg" srcset="img/kreslo-1200.jpg 1200w, img/kreslo.jpg 2400w" sizes="(max-width: 1240px) 100vw, 1180px" decoding="async" loading="lazy" alt="Kožené křeslo a rozsvícená lampa u okna za soumraku" style="object-position: center 62%"></div></div></div>
 </figure>
 </section>
 
@@ -223,19 +230,19 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 </div>
 <div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 48px 40px; align-items: start">
 <figure class="lm-hang lm-ancestor" style="gap: 22px">
-<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/jezevec.jpg" alt="Portrét: Petr „Jezevec“ Pouchlý" style="object-position: center 20%"></div></div></div>
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/jezevec.jpg" decoding="async" loading="lazy" alt="Portrét: Petr „Jezevec“ Pouchlý" style="object-position: center 20%"></div></div></div>
 <figcaption class="lm-plaque">JEZEVEC</figcaption>
 </figure>
 <figure class="lm-hang lm-ancestor" style="gap: 22px; margin-top: 56px">
-<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/libor.jpg" alt="Portrét: Libor Komárek" style="object-position: center 20%"></div></div></div>
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/libor.jpg" decoding="async" loading="lazy" alt="Portrét: Libor Komárek" style="object-position: center 20%"></div></div></div>
 <figcaption class="lm-plaque">LIBOR</figcaption>
 </figure>
 <figure class="lm-hang lm-ancestor" style="gap: 22px; margin-top: 16px">
-<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/ciki.jpg" alt="Portrét: Petr Kuběnský" style="object-position: center 20%"></div></div></div>
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/ciki.jpg" decoding="async" loading="lazy" alt="Portrét: Petr Kuběnský" style="object-position: center 20%"></div></div></div>
 <figcaption class="lm-plaque">PETR</figcaption>
 </figure>
 <figure class="lm-hang lm-ancestor" style="gap: 22px; margin-top: 72px">
-<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/pepso.jpg" alt="Portrét: Peter „Pepso“ Horváth" style="object-position: center 20%"></div></div></div>
+<div class="lm-gilt lm-oval"><div class="lm-liner"><div class="lm-pic" style="aspect-ratio: 4 / 5"><img src="img/pepso.jpg" decoding="async" loading="lazy" alt="Portrét: Peter „Pepso“ Horváth" style="object-position: center 20%"></div></div></div>
 <figcaption class="lm-plaque">PEPSO</figcaption>
 </figure>
 </div>
@@ -315,11 +322,29 @@ root.classList.add('lm-js');
 const drifts = Array.from(root.querySelectorAll('.lm-drift'));
 const head = root.querySelector('.lm-head');
 const hero = root.querySelector('.lm-hero');
+const mobile = () => (window.innerWidth || 1200) < 900 || (window.matchMedia && window.matchMedia('(hover: none)').matches);
+const vh0 = window.innerHeight || 900;
+const items = Array.from(root.querySelectorAll('.lm-in'));
+let io = null;
+if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+io = new IntersectionObserver((entries) => {
+entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.remove('lm-pre'); en.target.classList.add('lm-rise'); io.unobserve(en.target); } });
+}, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+items.forEach((el) => { if (el.getBoundingClientRect().top > vh0 * 0.92) { el.classList.add('lm-pre'); io.observe(el); } });
+}
+root.querySelectorAll('.lm-pic img').forEach((img) => {
+if (img.complete && img.naturalWidth) return;
+img.classList.add('lm-wait');
+const done = () => img.classList.remove('lm-wait');
+img.addEventListener('load', done, { once: true });
+img.addEventListener('error', done, { once: true });
+});
 let ticking = false;
 const update = () => {
 ticking = false;
 const vh = window.innerHeight || 900;
-drifts.forEach((el) => {
+items.forEach((el) => { if (el.classList.contains('lm-pre') && el.getBoundingClientRect().top < vh * 0.94) { el.classList.remove('lm-pre'); el.classList.add('lm-rise'); if (io) io.unobserve(el); } });
+if (mobile()) { drifts.forEach((el) => { if (el.style.transform) el.style.transform = ''; }); } else drifts.forEach((el) => {
 const r = el.getBoundingClientRect();
 if (r.bottom < -300 || r.top > vh + 300) return;
 const p = ((r.top + r.height / 2) - vh / 2) / vh;
@@ -328,7 +353,7 @@ el.style.transform = 'translateY(' + (p * -44 * d).toFixed(1) + 'px)';
 });
 if (head && hero) {
 const t = Math.min(Math.max(-hero.getBoundingClientRect().top / 420, 0), 1);
-head.style.backgroundColor = 'rgba(29,42,35,' + (t * 0.86).toFixed(2) + ')';
+head.style.backgroundColor = 'rgba(29,42,35,' + (t * (mobile() ? 0.96 : 0.86)).toFixed(2) + ')';
 const cue = root.querySelector('.lm-cue'); if (cue) cue.style.opacity = Math.max(0, 1 - t * 4).toFixed(2);
 const b = t > 0.05 ? 'blur(14px)' : 'none';
 head.style.backdropFilter = b; head.style.webkitBackdropFilter = b;
@@ -444,6 +469,7 @@ raf = requestAnimationFrame(drift);
 raf = requestAnimationFrame(drift);
 }
 cleanup.fn = () => {
+if (io) io.disconnect();
 clearTimeout(fallback);
 cancelAnimationFrame(raf);
 doc.removeEventListener('scroll', onScroll, { capture: true });
