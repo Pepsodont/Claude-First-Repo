@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Konstrukt, úvod</title>
+<meta name="claude:search" content="Úvodní scéna webu Konstrukt v češtině. Z tmy a šumu se obraz přepne do nekonečné bílé, ve které stojí kyberpunkový kouzelník v dlouhém kabátu se svítícími švy. Nad dlaní mu plují karty ve tvaru dveří. Představí se jako Konstruktér, zeptá se, s čím chce návštěvník pohnout, a karty hodí do prostoru. Přiletí řady dveří a on ukáže na světy vybrané skupiny. U každých dveří je věta, na co ten svět je. Uvnitř světa se rozsvěcuje šest bodů: kdy přijít, pro koho je, jak dlouho trvá, kde se odehrává, co se děje uvnitř a co si návštěvník odnese. Nápis Court of Moravia otevře krátký text o tom, proč se světy stavějí, a e-mail.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tma">
+<canvas id="scena" aria-hidden="true"></canvas>
+<div id="dvere"></div>
+<section id="svet" hidden><div class="ram"><div class="obraz"></div></div><canvas aria-hidden="true"></canvas><div class="strom"></div><div class="popis" aria-live="polite"></div></section>
+<main id="rec" aria-live="polite"></main>
+<header><button id="kdo" aria-haspopup="dialog">Court of Moravia</button><nav><button id="znovu" hidden>Začít znovu</button><button id="zvuk">Zapnout zvuk</button></nav></header>
+<dialog id="onas" aria-labelledby="onas-h"></dialog>
+<script src="texty.js"></script>
+<script src="zvuk.js"></script>
+<script src="three.min.js"></script>
+<script src="postava.js"></script>
+<script src="cary.js"></script>
+<script src="svet.js"></script>
+<script src="scena.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
